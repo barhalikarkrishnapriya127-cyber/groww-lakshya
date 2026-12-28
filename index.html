@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Groww Lakshya — Goal-First AI Investing Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-layout">
+    <!-- Desktop Prototype Companion Rail (hidden automatically on mobile devices) -->
+    <aside class="demo-rail" id="demoRail" aria-label="Prototype Navigation Guide">
+      <div class="rail-header">
+        <div class="rail-brand">
+          <span class="groww-logo-mini" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28">
+              <defs>
+                <linearGradient id="gRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#5367FF"/>
+                  <stop offset="100%" stop-color="#00D09C"/>
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="16.5" fill="#121214" stroke="url(#gRing)" stroke-width="2.2"/>
+              <path d="M5 20.5 C10 14, 15 24, 21 17 C24.5 13, 28 15.5, 31 12.5 L31 24 A14 14 0 0 1 5 24 Z" fill="#00D09C"/>
+              <path d="M5 20.5 C10 14, 15 24, 21 17 C24.5 13, 28 15.5, 31 12.5 A14 14 0 0 0 5 18 Z" fill="#5367FF" opacity="0.9"/>
+            </svg>
+          </span>
+          <div>
+            <div class="rail-title">Groww Lakshya</div>
+            <div class="rail-sub">Dark Mode Mobile Prototype</div>
+          </div>
+        </div>
+        <button class="rail-reset-btn" id="resetDemoBtn" type="button" title="Reset prototype to Aarav's starting state">
+          Reset
+        </button>
+      </div>
+
+      <div class="rail-persona">
+        <div class="rail-label">SAMPLE COHORT PROFILE</div>
+        <div class="persona-card">
+          <div class="persona-top">
+            <span class="persona-avatar">A</span>
+            <div>
+              <div class="persona-name">Aarav Sharma, 23 · Indore</div>
+              <div class="persona-meta">Sales Executive · ₹35,000/mo · ₹40k saved</div>
+            </div>
+          </div>
+          <div class="persona-goal-pill">Goal: ₹1,20,000 Bike in 24m (₹1,32,300 @ 5% infl.)</div>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">KEY PROTOTYPE FLOWS</div>
+        <nav class="rail-nav" id="railNav">
+          <button class="rail-jump active" data-jump="home" type="button">
+            <span class="jump-num">1</span>
+            <span>Lakshya Dashboard</span>
+          </button>
+          <button class="rail-jump" data-jump="create-1" type="button">
+            <span class="jump-num">2</span>
+            <span>NLP Goal Setup (EN/HI/Hinglish)</span>
+          </button>
+          <button class="rail-jump" data-jump="create-2" type="button">
+            <span class="jump-num">3</span>
+            <span>Inputs &amp; Risk Capacity</span>
+          </button>
+          <button class="rail-jump" data-jump="estimate" type="button">
+            <span class="jump-num">4</span>
+            <span>Funding Gap Diagnosis</span>
+          </button>
+          <button class="rail-jump" data-jump="levers" type="button">
+            <span class="jump-num">5</span>
+            <span>Gap-Closure Levers</span>
+          </button>
+          <button class="rail-jump" data-jump="compare" type="button">
+            <span class="jump-num">6</span>
+            <span>Plan A vs Plan B Compare</span>
+          </button>
+          <button class="rail-jump" data-jump="approve-plan" type="button">
+            <span class="jump-num">7</span>
+            <span>Glide Path &amp; Consent</span>
+          </button>
+          <button class="rail-jump" data-jump="detail" type="button">
+            <span class="jump-num">8</span>
+            <span>Active Goal Tracker</span>
+          </button>
+          <button class="rail-jump" data-jump="checkin" type="button">
+            <span class="jump-num">9</span>
+            <span>Moments That Matter (5 Scenarios)</span>
+          </button>
+          <button class="rail-jump" data-jump="approve-change" type="button">
+            <span class="jump-num">10</span>
+            <span>Approve Plan Adjustment</span>
+          </button>
+          <button class="rail-jump" data-jump="lock" type="button">
+            <span class="jump-num">11</span>
+            <span>Goal-Lock Review (Target Hit)</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">GROWW APP CONTEXT</div>
+        <div class="rail-tabs-row">
+          <button class="rail-tab-chip" data-tab="stocks" type="button">Stocks</button>
+          <button class="rail-tab-chip" data-tab="mf" type="button">Mutual Funds</button>
+          <button class="rail-tab-chip" data-tab="pay" type="button">Pay &amp; AutoPay</button>
+          <button class="rail-tab-chip" id="openAiFromRail" type="button">Ask Lakshya AI</button>
+        </div>
+      </div>
+
+      <div class="rail-footer-note">
+        Illustrative prototype only. All figures follow PS assumptions; not SEBI-registered investment advice.
+      </div>
+    </aside>
+
+    <!-- Mobile Phone Shell -->
+    <main class="phone-stage">
+      <div class="phone-bezel">
+        <div class="phone-screen" id="phoneScreen">
+          <!-- Authentic Android/iOS Dark Status Bar -->
+          <div class="status-bar" aria-hidden="true">
+            <span class="status-time">18:28</span>
+            <div class="status-notch"></div>
+            <div class="status-icons">
+              <span class="status-net">5G</span>
+              <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor">
+                <rect x="0" y="7" width="2.2" height="4" rx="0.6"/>
+                <rect x="3.5" y="5" width="2.2" height="6" rx="0.6"/>
+                <rect x="7" y="2.5" width="2.2" height="8.5" rx="0.6"/>
+                <rect x="10.5" y="0" width="2.2" height="11" rx="0.6"/>
+              </svg>
+              <span class="status-batt">74%</span>
+              <span class="batt-icon"><span class="batt-fill"></span></span>
+            </div>
+          </div>
+
+          <!-- Dynamic Screen Content Container -->
+          <div class="app-viewport" id="appViewport"></div>
+
+          <!-- Bottom Navigation Bar (Visible on top-level tabs & detail screens matching UI) -->
+          <nav class="bottom-nav" id="bottomNav" aria-label="Primary Groww Navigation"></nav>
+
+          <!-- Ask Lakshya / GR-1 AI Assistant Bottom Sheet -->
+          <div class="sheet-backdrop" id="aiSheetBackdrop" hidden>
+            <section class="ai-sheet" role="dialog" aria-modal="true" aria-label="Ask Lakshya AI Assistant">
+              <div class="sheet-handle"></div>
+              <header class="ai-sheet-header">
+                <div class="ai-brand">
+                  <span class="ai-spark-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#00D09C"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="ai-title">Ask Lakshya <span class="ai-tag">GR-1 Goal Copilot</span></div>
+                    <div class="ai-sub" id="aiContextLabel">Context: Bike purchase goal</div>
+                  </div>
+                </div>
+                <button class="icon-close-btn" id="closeAiSheet" type="button" aria-label="Close Ask Lakshya">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+              </header>
+
+              <div class="ai-lang-bar" id="aiLangBar">
+                <button class="lang-pill active" data-lang="en" type="button">English</button>
+                <button class="lang-pill" data-lang="hinglish" type="button">Hinglish</button>
+                <button class="lang-pill" data-lang="hi" type="button">हिन्दी</button>
+                <span class="ai-safety-badge">Educational · Consent-first</span>
+              </div>
+
+              <div class="ai-messages" id="aiMessages"></div>
+
+              <div class="ai-quick-prompts" id="aiQuickPrompts"></div>
+
+              <form class="ai-input-row" id="aiChatForm">
+                <button class="ai-mic-btn" id="aiVoiceBtn" type="button" title="Simulate voice query">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="2" width="6" height="12" rx="3"/>
+                    <path d="M5 10a7 7 0 0 0 14 0"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                  </svg>
+                </button>
+                <input type="text" id="aiChatInput" placeholder="Ask about your goal, allocation, or dip..." autocomplete="off" />
+                <button class="ai-send-btn" type="submit" aria-label="Send message">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                </button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Generic Modal / Bottom Confirmation Sheet (UPI Mandate / View Plan / Update Goal) -->
+          <div class="sheet-backdrop" id="modalSheetBackdrop" hidden>
+            <section class="modal-sheet" id="modalSheetContent" role="dialog" aria-modal="true"></section>
+          </div>
+
+          <!-- Toast Notification -->
+          <div class="toast-banner" id="toastBanner" hidden></div>
+
+          <!-- Android/iOS Home Gesture Indicator -->
+          <div class="home-indicator" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
